@@ -1,7 +1,6 @@
 # AI-Powered Business Automation Assistant
 
-A modular, multi-user public-ready **AI-Powered Business Automation Assistant** built with **Python, Streamlit, Groq, Supabase PostgreSQL (plus local SQLite for dev/testing), Resend / SendGrid / Gmail SMTP transactional email, Pandas, and Plotly**.
-
+A modular, multi-user **AI-Powered Business Automation Assistant** built with **Python and Streamlit**, featuring an AI chatbot, automated lead capture and management, transactional email notifications, and an interactive admin analytics dashboard. Uses **SQLite for local database storage**, with support for PostgreSQL integration, along with Pandas and Plotly for data analysis and visualization.
 ---
 
 ## Key Features
