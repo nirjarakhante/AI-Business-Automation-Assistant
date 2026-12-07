@@ -1,0 +1,31 @@
+flowchart LR
+    User["Visitor / Student / Client"] --> UI["Streamlit SaaS Web App (app.py)"]
+
+    subgraph Pages["Application Pages (src/pages)"]
+        Home["Home Page"]
+        Chat["AI Chatbot Page"]
+        LeadForm["Lead Registration Form"]
+        Admin["Admin Dashboard"]
+    end
+
+    UI --> Home
+    UI --> Chat
+    UI --> LeadForm
+    UI --> Admin
+
+    Chat -->|"google-genai Interactions API + Grounded KB"| Gemini["Google Gemini API (gemini-3.8-flash)"]
+    Chat -->|"Opt-in Anonymized Logs (PII Redacted)"| DB["DatabaseRepository (src/database.py)"]
+
+    LeadForm -->|"Input & Privacy Consent Check"| Validator["Validation Module (src/validation.py)"]
+    Validator -->|"Valid Payload"| Workflow["Lead Workflow (src/lead_manager.py)"]
+    Workflow -->|"1. Persist Lead First (Zero Data Loss)"| DB
+    Workflow -->|"2. Trigger Automated Email Alert"| Email["SMTP Service (src/email_service.py)"]
+    Email -->|"STARTTLS Alert"| Inbox["Admin Email Inbox"]
+    Workflow -->|"3. Update email_status"| DB
+
+    DB -->|"Production / Cloud (DATABASE_URL)"| Supabase[("Supabase PostgreSQL")]
+    DB -->|"Local Dev / pytest"| SQLite[("Local SQLite")]
+
+    Admin -->|"Salted PBKDF2-SHA256 Auth"| Auth["Auth Module (src/auth.py)"]
+    Admin -->|"KPIs, Charts & CSV Export"| Analytics["Analytics (Pandas + Plotly)"]
+    Analytics --> DB

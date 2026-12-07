@@ -1,0 +1,26 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Secrets & Environment Files (NEVER commit)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Local SQLite Databases & Data
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
